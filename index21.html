@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Pixels</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+        }
+        .pixel {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <div id="pixel-container"></div>
+    <script>
+        function createPixel() {
+            const pixel = document.createElement('div');
+            pixel.className = 'pixel';
+            pixel.style.left = Math.random() * window.innerWidth + 'px';
+            pixel.style.top = Math.random() * window.innerHeight + 'px';
+            document.getElementById('pixel-container').appendChild(pixel);
+        }
+
+        function generatePixels() {
+            for (let i = 0; i < 1000; i++) {
+                createPixel();
+            }
+        }
+
+        setInterval(() => {
+            document.getElementById('pixel-container').innerHTML = '';
+            generatePixels();
+        }, 5000);
+
+        generatePixels();
+    </script>
+</body>
+</html>
